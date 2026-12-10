@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [22, 24]
+        node: [22, 24, 26]
         homebridge: ['^1.8.0', '^2.0.0']
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +36,7 @@ jobs:
           SCRIPT2_HB_VERSION: '${{ matrix.homebridge }}'
         run: |
           npm pack --ignore-scripts --json > "$RUNNER_TEMP/packed.json"
-          script2_archive="$(node -p 'require(process.env.RUNNER_TEMP + "/packed.json")[0].filename')"
+          script2_archive="$(node -p 'const o=require(process.env.RUNNER_TEMP + "/packed.json"); (Array.isArray(o) ? o[0] : Object.values(o)[0]).filename')"
           npm install --prefix "$RUNNER_TEMP/script2-install" --ignore-scripts "$PWD/$script2_archive" "homebridge@$SCRIPT2_HB_VERSION"
           SCRIPT2_PACKAGE_ROOT="$RUNNER_TEMP/script2-install/node_modules/@mattguk/homebridge-script2" node --test test/installed.cjs
           SCRIPT2_HB_ROOT="$RUNNER_TEMP/script2-install/node_modules/homebridge" SCRIPT2_PACKAGE_ROOT="$RUNNER_TEMP/script2-install/node_modules/@mattguk/homebridge-script2" node scripts/homebridge-smoke.cjs
