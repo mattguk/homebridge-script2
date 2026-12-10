@@ -18,7 +18,7 @@
     "url": "git+https://github.com/mattguk/homebridge-script2.git"
   },
   "engines": {
-    "node": "^22.13.0 || ^24.0.0",
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0",
     "homebridge": "^1.8.0 || ^2.0.0"
   },
   "scripts": {
