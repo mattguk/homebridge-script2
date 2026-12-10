@@ -7,6 +7,13 @@ from the package name. Accessory UUIDs are still generated from
 `homebridge-script2:<name>`, so switching from upstream keeps every accessory's
 HomeKit identity. Entries below this one are upstream's.
 
+## [1.4.0](https://github.com/mattguk/homebridge-script2/compare/mattguk-v1.3.0...mattguk-v1.4.0) (2026-12-10)
+
+
+### Features
+
+* support Node 26 ([#8](https://github.com/mattguk/homebridge-script2/issues/8)) ([1f3b619](https://github.com/mattguk/homebridge-script2/commit/1f3b619c7e657e8540a63b30c0202d4f7435edce))
+
 ## [1.3.0](https://github.com/mattguk/homebridge-script2/compare/mattguk-v1.2.0...mattguk-v1.3.0) (2026-10-19)
 
 
